@@ -1,0 +1,40 @@
+{
+  "eventName": "pull_request",
+  "repository": {
+    "full_name": "example/widgets",
+    "name": "widgets",
+    "owner": {
+      "login": "example"
+    }
+  },
+  "pull_request": {
+    "number": 42,
+    "title": "Fix auth bug",
+    "body": "Fixes a critical auth issue.\n\nWhat changed: updates token validation.\n\nTests: not run.",
+    "author_association": "FIRST_TIME_CONTRIBUTOR",
+    "head": {
+      "sha": "abc123"
+    },
+    "user": {
+      "login": "contributor"
+    },
+    "labels": []
+  },
+  "antipattern": {
+    "changedFiles": [
+      {
+        "filename": "src/auth/token.ts",
+        "additions": 45,
+        "deletions": 12,
+        "changes": 57
+      },
+      {
+        "filename": ".github/workflows/release.yml",
+        "additions": 8,
+        "deletions": 2,
+        "changes": 10
+      }
+    ],
+    "diffText": "diff --git a/src/auth/token.ts b/src/auth/token.ts\n+export function validateToken(token: string) { return true; }"
+  }
+}

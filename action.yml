@@ -1,0 +1,36 @@
+name: antipattern
+description: Evidence, scope, and review-readiness checks for issues and PRs.
+author: antipattern
+branding:
+  icon: shield
+  color: gray-dark
+inputs:
+  github-token:
+    description: GitHub token used to read metadata and optionally post comments, checks, or labels.
+    required: false
+    default: ${{ github.token }}
+  config-path:
+    description: Optional path to .antipattern.yml or antipattern.config.json.
+    required: false
+  dry-run:
+    description: Produce the report and comment body without posting to GitHub.
+    required: false
+    default: "false"
+  report-path:
+    description: Path where the JSON report should be written.
+    required: false
+    default: antipattern-report.json
+outputs:
+  score:
+    description: Numeric review-readiness score.
+  risk-level:
+    description: Review-burden risk level.
+  report-path:
+    description: Path to the machine-readable JSON report.
+  suggested-comment:
+    description: Rendered antipattern comment body.
+  should-run-codex-second-pass:
+    description: Whether a configured Codex second pass should run.
+runs:
+  using: node24
+  main: dist/action/index.js

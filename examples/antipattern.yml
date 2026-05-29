@@ -1,0 +1,79 @@
+mode: comment-only
+minScoreForPass: 70
+allowUnsafeExecution: false
+
+codex:
+  enabled: false
+  mode: threshold
+  thresholdBelow: 65
+  promptFile: .github/codex/prompts/antipattern-codex-review.md
+
+labels:
+  suggestOnly: true
+  needsRepro: needs-repro
+  needsTests: needs-tests
+  needsMaintainerTriage: needs-maintainer-triage
+  possibleSpam: possible-spam
+  securityNeedsPoC: security-needs-poc
+
+issueTemplates:
+  requireReproduction: true
+  requireExpectedActual: true
+  requireEnvironment: true
+
+pullRequests:
+  requireLinkedIssue: false
+  requireTestsForSourceChanges: true
+  maxFilesChangedBeforeWarning: 20
+  maxLinesChangedBeforeWarning: 800
+  riskyPaths:
+    - ".github/workflows/**"
+    - "**/auth/**"
+    - "**/security/**"
+    - "**/crypto/**"
+    - "**/permissions/**"
+    - "**/secrets/**"
+    - "**/migrations/**"
+    - "package-lock.json"
+    - "pnpm-lock.yaml"
+    - "yarn.lock"
+    - "Cargo.lock"
+    - "go.sum"
+
+securityReports:
+  requirePoC: true
+  requireImpact: true
+  requireScope: true
+  requireAffectedVersions: true
+  requireRemediationSuggestion: false
+  highSeverityWords:
+    - critical
+    - rce
+    - remote code execution
+    - privilege escalation
+    - authentication bypass
+    - data corruption
+    - data leak
+
+aiPolicy:
+  requireDisclosureIfRepoPolicyExists: true
+  policyFiles:
+    - CONTRIBUTING.md
+    - SECURITY.md
+    - GOVERNANCE.md
+    - .github/CONTRIBUTING.md
+  disclosurePhrases:
+    - AI-assisted
+    - LLM
+    - ChatGPT
+    - Codex
+    - Claude
+    - Copilot
+
+privacy:
+  storeReports: false
+  redactSecrets: true
+
+output:
+  maxCommentLength: 6000
+  includeRawScoreBreakdown: true

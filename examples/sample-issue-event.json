@@ -1,0 +1,24 @@
+{
+  "eventName": "issues",
+  "repository": {
+    "full_name": "example/widgets",
+    "name": "widgets",
+    "owner": {
+      "login": "example"
+    }
+  },
+  "issue": {
+    "number": 7,
+    "title": "Critical remote code execution",
+    "body": "There is a critical RCE in the app. It is unsafe and needs to be fixed immediately.",
+    "author_association": "NONE",
+    "user": {
+      "login": "reporter"
+    },
+    "labels": [
+      {
+        "name": "security"
+      }
+    ]
+  }
+}
