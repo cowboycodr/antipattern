@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: antipattern review-readiness check
-        uses: your-org/antipattern@v0
+        uses: cowboycodr/antipattern@v0
         with:
           github-token: ${{ github.token }}
           config-path: .antipattern.yml

@@ -1,6 +1,6 @@
 name: antipattern
 description: Evidence, scope, and review-readiness checks for issues and PRs.
-author: antipattern
+author: cowboycodr
 branding:
   icon: shield
   color: gray-dark

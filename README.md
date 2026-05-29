@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: your-org/antipattern@v0
+      - uses: cowboycodr/antipattern@v0
         with:
           github-token: ${{ github.token }}
           config-path: .antipattern.yml
@@ -101,7 +101,7 @@ jobs:
         with:
           ref: refs/pull/${{ env.PR_NUMBER }}/merge
           persist-credentials: false
-      - uses: your-org/antipattern@v0
+      - uses: cowboycodr/antipattern@v0
         id: antipattern
         with:
           github-token: ${{ github.token }}
