@@ -39,6 +39,13 @@ export function hasHighSeverityLanguage(text: string, config: AntipatternConfig)
   return containsAny(text, config.securityReports.highSeverityWords);
 }
 
+function hasSecurityProof(text: string): boolean {
+  const concreteProof =
+    /curl\s+|payload|stack trace|crash log|exploit|request:\s|response:\s/i.test(text);
+  if (concreteProof) return true;
+  return hasReproductionSteps(text);
+}
+
 export function securityClaimFindings(
   text: string,
   labels: string[],
@@ -47,8 +54,7 @@ export function securityClaimFindings(
   if (!isSecurityClaim(text, labels, config)) return [];
 
   const findings: Finding[] = [];
-  const hasPoC =
-    hasReproductionSteps(text) || /curl\s+|payload|stack trace|crash log|exploit/i.test(text);
+  const hasPoC = hasSecurityProof(text);
   const hasImpact = hasImpactStatement(text);
   const hasScope = hasScopeStatement(text);
   const hasRemediation = hasRemediationSuggestion(text);

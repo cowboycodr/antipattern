@@ -100,10 +100,22 @@ export function hasPromptInjectionText(text: string): boolean {
 }
 
 export function hasReproductionSteps(text: string): boolean {
-  return (
-    /steps? to reproduce|repro(duction)?|minimal reproduction|proof of concept|\bpoc\b/i.test(
+  const numberedSteps = /\n\s*1[.)]\s+.+\n\s*2[.)]\s+/i.test(text);
+  if (numberedSteps) return true;
+
+  if (
+    /\b(no|without|missing)\b[^.\n]{0,80}\b(repro(duction)?|steps? to reproduce|minimal reproduction|proof of concept|poc)\b/i.test(
       text,
-    ) || /\n\s*1[.)]\s+.+\n\s*2[.)]\s+/i.test(text)
+    ) ||
+    /\b(do not|don't|cannot|can't)\s+have\b[^.\n]{0,80}\b(repro(duction)?|steps? to reproduce|minimal reproduction|proof of concept|poc)\b/i.test(
+      text,
+    )
+  ) {
+    return false;
+  }
+
+  return /steps? to reproduce|repro(duction)?|minimal reproduction|proof of concept|\bpoc\b/i.test(
+    text,
   );
 }
 

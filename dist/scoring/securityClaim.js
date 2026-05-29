@@ -22,11 +22,17 @@ export function isSecurityClaim(text, labels, config) {
 export function hasHighSeverityLanguage(text, config) {
     return containsAny(text, config.securityReports.highSeverityWords);
 }
+function hasSecurityProof(text) {
+    const concreteProof = /curl\s+|payload|stack trace|crash log|exploit|request:\s|response:\s/i.test(text);
+    if (concreteProof)
+        return true;
+    return hasReproductionSteps(text);
+}
 export function securityClaimFindings(text, labels, config) {
     if (!isSecurityClaim(text, labels, config))
         return [];
     const findings = [];
-    const hasPoC = hasReproductionSteps(text) || /curl\s+|payload|stack trace|crash log|exploit/i.test(text);
+    const hasPoC = hasSecurityProof(text);
     const hasImpact = hasImpactStatement(text);
     const hasScope = hasScopeStatement(text);
     const hasRemediation = hasRemediationSuggestion(text);

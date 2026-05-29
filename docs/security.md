@@ -36,7 +36,7 @@ For default comment mode:
 ```yaml
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   issues: write
 ```
 
@@ -54,7 +54,7 @@ For optional check runs:
 ```yaml
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   issues: write
   checks: write
 ```

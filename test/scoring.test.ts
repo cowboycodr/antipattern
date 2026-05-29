@@ -42,6 +42,21 @@ describe("antipattern scoring", () => {
     expect(report.suggestedComment).not.toMatch(/used AI/i);
   });
 
+  it("does not treat negated proof-of-concept language as security evidence", () => {
+    const report = scoreIssue(
+      baseIssue({
+        title: "Critical authentication bypass",
+        body: "There is a critical authentication bypass and possible data leak. I do not have reproduction steps, affected versions, or a proof of concept yet.",
+        labels: ["security"],
+      }),
+      DEFAULT_CONFIG,
+    );
+
+    expect(report.findings.some((finding) => finding.id === "security-missing-poc")).toBe(true);
+    expect(report.findings.some((finding) => finding.id === "clear-repro-steps")).toBe(false);
+    expect(report.score).toBeLessThan(70);
+  });
+
   it("detects lockfile changes without matching manifest changes", () => {
     const report = scorePullRequest(
       basePullRequest({

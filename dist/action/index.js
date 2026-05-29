@@ -43651,7 +43651,14 @@ function hasPromptInjectionText(text) {
         /developer message:?/i.test(text));
 }
 function hasReproductionSteps(text) {
-    return (/steps? to reproduce|repro(duction)?|minimal reproduction|proof of concept|\bpoc\b/i.test(text) || /\n\s*1[.)]\s+.+\n\s*2[.)]\s+/i.test(text));
+    const numberedSteps = /\n\s*1[.)]\s+.+\n\s*2[.)]\s+/i.test(text);
+    if (numberedSteps)
+        return true;
+    if (/\b(no|without|missing)\b[^.\n]{0,80}\b(repro(duction)?|steps? to reproduce|minimal reproduction|proof of concept|poc)\b/i.test(text) ||
+        /\b(do not|don't|cannot|can't)\s+have\b[^.\n]{0,80}\b(repro(duction)?|steps? to reproduce|minimal reproduction|proof of concept|poc)\b/i.test(text)) {
+        return false;
+    }
+    return /steps? to reproduce|repro(duction)?|minimal reproduction|proof of concept|\bpoc\b/i.test(text);
 }
 function hasExpectedActual(text) {
     return /expected( behavior| result)?:/i.test(text) && /actual( behavior| result)?:/i.test(text);
@@ -43961,11 +43968,17 @@ function isSecurityClaim(text, labels, config) {
 function hasHighSeverityLanguage(text, config) {
     return containsAny(text, config.securityReports.highSeverityWords);
 }
+function hasSecurityProof(text) {
+    const concreteProof = /curl\s+|payload|stack trace|crash log|exploit|request:\s|response:\s/i.test(text);
+    if (concreteProof)
+        return true;
+    return hasReproductionSteps(text);
+}
 function securityClaimFindings(text, labels, config) {
     if (!isSecurityClaim(text, labels, config))
         return [];
     const findings = [];
-    const hasPoC = hasReproductionSteps(text) || /curl\s+|payload|stack trace|crash log|exploit/i.test(text);
+    const hasPoC = hasSecurityProof(text);
     const hasImpact = hasImpactStatement(text);
     const hasScope = hasScopeStatement(text);
     const hasRemediation = hasRemediationSuggestion(text);

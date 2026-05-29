@@ -10,15 +10,15 @@ export declare const reportSchema: z.ZodObject<{
         sha: z.ZodOptional<z.ZodString>;
     }, "strip", z.ZodTypeAny, {
         number: number;
+        type: "pull_request" | "issue";
         owner: string;
         repo: string;
-        type: "pull_request" | "issue";
         sha?: string | undefined;
     }, {
         number: number;
+        type: "pull_request" | "issue";
         owner: string;
         repo: string;
-        type: "pull_request" | "issue";
         sha?: string | undefined;
     }>;
     score: z.ZodNumber;
@@ -33,18 +33,18 @@ export declare const reportSchema: z.ZodObject<{
         scoreImpact: z.ZodNumber;
         suggestedAction: z.ZodString;
     }, "strip", z.ZodTypeAny, {
-        severity: "low" | "medium" | "high" | "info";
-        title: string;
         id: string;
         category: "evidence" | "diff-risk" | "security-claim" | "policy" | "maintainer-burden" | "quality-signal";
+        severity: "low" | "medium" | "high" | "info";
+        title: string;
         detail: string;
         scoreImpact: number;
         suggestedAction: string;
     }, {
-        severity: "low" | "medium" | "high" | "info";
-        title: string;
         id: string;
         category: "evidence" | "diff-risk" | "security-claim" | "policy" | "maintainer-burden" | "quality-signal";
+        severity: "low" | "medium" | "high" | "info";
+        title: string;
         detail: string;
         scoreImpact: number;
         suggestedAction: string;
@@ -70,21 +70,21 @@ export declare const reportSchema: z.ZodObject<{
     }>;
 }, "strip", z.ZodTypeAny, {
     score: number;
-    summary: string;
+    version: "0.1.0";
     target: {
         number: number;
+        type: "pull_request" | "issue";
         owner: string;
         repo: string;
-        type: "pull_request" | "issue";
         sha?: string | undefined;
     };
-    version: "0.1.0";
     riskLevel: "low" | "medium" | "high" | "critical-review-burden";
+    summary: string;
     findings: {
-        severity: "low" | "medium" | "high" | "info";
-        title: string;
         id: string;
         category: "evidence" | "diff-risk" | "security-claim" | "policy" | "maintainer-burden" | "quality-signal";
+        severity: "low" | "medium" | "high" | "info";
+        title: string;
         detail: string;
         scoreImpact: number;
         suggestedAction: string;
@@ -100,21 +100,21 @@ export declare const reportSchema: z.ZodObject<{
     };
 }, {
     score: number;
-    summary: string;
+    version: "0.1.0";
     target: {
         number: number;
+        type: "pull_request" | "issue";
         owner: string;
         repo: string;
-        type: "pull_request" | "issue";
         sha?: string | undefined;
     };
-    version: "0.1.0";
     riskLevel: "low" | "medium" | "high" | "critical-review-burden";
+    summary: string;
     findings: {
-        severity: "low" | "medium" | "high" | "info";
-        title: string;
         id: string;
         category: "evidence" | "diff-risk" | "security-claim" | "policy" | "maintainer-burden" | "quality-signal";
+        severity: "low" | "medium" | "high" | "info";
+        title: string;
         detail: string;
         scoreImpact: number;
         suggestedAction: string;
